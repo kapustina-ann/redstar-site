@@ -8,8 +8,7 @@
   var forms = Array.from(document.querySelectorAll('.unified-form'));
   function text(node, limit) { return node ? node.textContent.replace(/\s+/g, ' ').trim().slice(0, limit || 180) : ''; }
   function pageUrl() { return (location.origin + location.pathname).slice(0, 500); }
-  // ВРЕМЕННО: развёрнутая версия Apps Script пропускает только адреса redstaragency.ru. Пути на доменах
-  // одинаковые, redstaragency.ru уводит 301 на redstar.agency. Убрать после новой версии развёртывания.
+  // Для совместимости заявок со старого домена передаём в таблицу адрес текущего сайта.
   function sheetPageUrl() { return pageUrl().replace(/^https:\/\/(?:www\.)?redstar\.agency(?=\/)/, 'https://redstaragency.ru'); }
   function read(key) { try { return JSON.parse(sessionStorage.getItem(key)); } catch (_) { return null; } }
   function store(key, value) { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (_) {} }
