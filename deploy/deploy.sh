@@ -28,6 +28,7 @@ mkdir "$tmp/site"
 git archive HEAD -- ./*.html robots.txt llms.txt indexnow-key.txt sitemap.xml assets | tar -xf - -C "$tmp/site"
 if command -v python3 >/dev/null && python3 -V >/dev/null 2>&1; then py=python3; else py=python; fi
 "$py" deploy/public_links.py "$tmp/site"
+"$py" deploy/update_sitemap.py --output "$tmp/site/sitemap.xml"
 tar -czf "$tmp/$archive" -C "$tmp/site" .
 echo "Заливаю $rev ($(du -h "$tmp/$archive" | cut -f1)) на $HOST…"
 scp -q "$tmp/$archive" "$HOST:/tmp/$archive"
