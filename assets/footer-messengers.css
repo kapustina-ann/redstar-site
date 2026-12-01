@@ -1,0 +1,6 @@
+/* Direct messenger contacts in the footer. */
+.footer__messengers{display:flex;gap:12px;margin-top:18px}
+.footer .footer__messengers a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.32);border-radius:12px;color:#fff;text-decoration:none}
+.footer__messengers svg{width:24px;height:24px}
+.footer .footer__messengers a:hover{background:rgba(255,255,255,.12);color:#fff}
+.footer__messengers a:focus-visible{outline:2px solid #0097ea;outline-offset:3px}
