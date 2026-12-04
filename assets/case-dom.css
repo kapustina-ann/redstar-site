@@ -1,2 +1,4 @@
 .dom-case .vc-image-link::after{display:none}.dom-case .vc-image-link img{display:block;width:100%;height:auto}.dom-mobile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}.dom-case .vc-hero a{color:inherit}.dom-case .vc-cta h2{color:#fff}@media(max-width:700px){.dom-mobile{grid-template-columns:1fr;max-width:430px;margin-inline:auto}}
 .dom-case .vc-meta{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:975px){.dom-case .vc-meta{grid-template-columns:1fr}}
+
+.dom-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin:28px 0}.dom-photo-grid .vc-figure{margin:0}@media(max-width:700px){.dom-photo-grid{grid-template-columns:1fr}}
