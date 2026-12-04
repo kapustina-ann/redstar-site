@@ -27,6 +27,7 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/site"
 git archive HEAD -- ./*.html robots.txt indexnow-key.txt sitemap.xml assets | tar -xf - -C "$tmp/site"
 if command -v python3 >/dev/null && python3 -V >/dev/null 2>&1; then py=python3; else py=python; fi
+"$py" deploy/structured_data.py --check
 "$py" deploy/public_links.py "$tmp/site"
 tar -czf "$tmp/$archive" -C "$tmp/site" .
 echo "Заливаю $rev ($(du -h "$tmp/$archive" | cut -f1)) на $HOST…"
