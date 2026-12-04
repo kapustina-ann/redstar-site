@@ -59,5 +59,15 @@ class StructuredDataTest(unittest.TestCase):
     def test_idempotent(self):
         sd.run(check=True)
 
+    def test_case_editorial_metadata(self):
+        def article(stem):
+            data = json.loads(sd.load(stem).select_one('#redstar-schema').string)
+            return next(n for n in data['@graph'] if n['@type'] == 'Article')
+        fid = article('keys-fid-vrachey')
+        self.assertEqual(fid['image'], sd.BASE + 'assets/cases/doctor-feed/desktop.png')
+        museum = article('keys-dom-v-razreze')
+        self.assertEqual(museum['mentions']['name'], 'Ярославский художественный музей')
+        self.assertEqual(museum['articleSection'], 'Редизайн, разработка, адаптивная версия')
+
 if __name__ == '__main__':
     unittest.main()

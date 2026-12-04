@@ -216,13 +216,27 @@ def graph(stem, soup):
             body = soup.select_one('main')
         article['articleBody'] = '\n'.join(text(x) for x in body.select('h2, h3, p, li')
                                           if not x.find_parent(['nav', 'form', 'footer']) and text(x))
-        image = soup.select_one('main img[src]:not(.case-author__avatar)')
+        # A testimonial portrait can precede the project image. Prefer the
+        # editorial case cover, provided that asset also appears on this page.
+        cover = card.select_one('img[src]') if card else None
+        image = None
+        if cover:
+            cover_path = cover['src'].removeprefix('../')
+            image = next((img for img in soup.select('main img[src]')
+                          if img['src'].removeprefix('../') == cover_path), None)
+        if image is None:
+            image = soup.select_one('main .vc-figure img[src], main .case-cover img[src]')
+        if image is None:
+            image = soup.select_one('main img[src]:not(.case-author__avatar)')
         if image:
             article['image'] = urljoin(BASE, image['src'].removeprefix('../'))
-        for dt in soup.select('.case-meta dt'):
-            value = text(dt.find_next_sibling('dd'))
+        for dt in soup.select('.case-meta dt, .vc-meta dt'):
+            dd = dt.find_next_sibling('dd')
+            value = text(dd)
             if text(dt) == 'Клиент' and value:
-                article['mentions'] = {'@type': 'Organization', 'name': value}
+                # The following line often describes geography or industry,
+                # which is not part of the client's organization name.
+                article['mentions'] = {'@type': 'Organization', 'name': next(dd.stripped_strings)}
             if text(dt) == 'Регион' and value:
                 article['spatialCoverage'] = {'@type': 'Place', 'name': value}
             if text(dt) in ['Направление', 'Работы'] and value:
