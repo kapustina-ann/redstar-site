@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/case-hero.css?v=20261119">
 <link rel="stylesheet" href="../assets/journal-article.css?v=20261119">
 <link rel="stylesheet" href="../assets/footer-messengers.css?v=1">
-<link rel="stylesheet" href="../assets/journal-integration.css?v=20261207-case-width">
+<link rel="stylesheet" href="../assets/journal-integration.css?v=20261207-source-layout">
 </head>
 <body class="journal-article journal-case-style journal-integration">
 
@@ -98,7 +98,57 @@
 <p>Пока товаров немного, каталог можно обновлять вручную. С ростом ассортимента всё сложнее следить за ценами, наличием и наполнением карточек. Особенно если учёт ведётся в 1С, а фотографии, характеристики и описания нужно собирать у нескольких поставщиков.</p>
 <p>Интеграция помогает связать эти источники с сайтом и настроить обновление данных. Но сначала нужно договориться, что именно передавать, как сопоставлять товары и каким должен быть результат для покупателя. Разберём варианты на примере сайтов на 1С-Битрикс.</p>
 </div></section>
-<section class="vc-section" id="istochniki"><h2 class="site-h2">Откуда брать данные для каталога</h2><div class="vc-text"><p>Самый простой вариант: вся информация уже есть в 1С. Тогда сайт получает товары, цены и остатки из одного источника. Если фотографии или описания хранятся отдельно, их тоже можно включить в обмен.</p><div class="integration-scenarios"><figure class="integration-scenario"><h3><span class="integration-scenario__number">01</span>Один источник</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Номенклатура, цены и остатки</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Каталог сайта</div><figcaption>Подходит, когда все данные для публикации уже есть в 1С.</figcaption></figure><figure class="integration-scenario"><h3><span class="integration-scenario__number">02</span>1С и поставщик</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Наименования, цены и остатки</span></li><li><strong>Поставщик</strong><span>Фотографии и описания</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Карточки товаров</div><figcaption>Учётные данные дополняются материалами поставщика.</figcaption></figure><figure class="integration-scenario"><h3><span class="integration-scenario__number">03</span>Несколько поставщиков</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Цены и остатки</span></li><li><strong>Поставщик А</strong><span>Фотографии</span></li><li><strong>Поставщик Б</strong><span>Описания</span></li><li><strong>Поставщик В</strong><span>Характеристики</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Единый каталог сайта</div><figcaption>Записи из разных источников сопоставляются с нужными товарами.</figcaption></figure><figure class="integration-scenario"><h3><span class="integration-scenario__number">04</span>Своя структура каталога</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Товары для публикации на сайте</span></li><li><strong>Правила распределения</strong><span>Соответствия между группами и разделами</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Разделы каталога сайта</div><figcaption>Структуру сайта можно настроить без перестройки учётной базы.</figcaption></figure></div><p>Эти сценарии можно сочетать. Например, брать цены и наличие из 1С, дополнять карточки материалами нескольких поставщиков и распределять товары по собственным разделам сайта. При необходимости настраиваем автоматический сбор данных с сайтов поставщиков.</p></div></section>
+<section class="vc-section" id="istochniki"><h2 class="site-h2">Откуда брать данные для каталога</h2><div class="vc-text"><p>Самый простой вариант: вся информация уже есть в 1С. Тогда сайт получает товары, цены и остатки из одного источника. Если фотографии или описания хранятся отдельно, их тоже можно включить в обмен.</p><div class="integration-options-grid">
+<figure class="editorial-figure">
+<h3>Один источник → один каталог</h3>
+<div class="editorial-flow">
+<ul class="editorial-inputs" role="list">
+<li><strong>1С</strong><span>Номенклатура, цены и остатки</span></li>
+</ul>
+<div aria-hidden="true" class="editorial-flow-arrow">→</div>
+<div class="editorial-output"><strong>Каталог сайта</strong></div>
+</div>
+<figcaption>Подходит, когда все данные для публикации уже есть в 1С.</figcaption>
+</figure>
+<figure class="editorial-figure">
+<h3>Два источника → один каталог</h3>
+<div class="editorial-flow">
+<ul class="editorial-inputs" role="list">
+<li><strong>1С</strong><span>Наименования, цены и остатки</span></li>
+<li><strong>Поставщик</strong><span>Фотографии и описания</span></li>
+</ul>
+<div aria-hidden="true" class="editorial-flow-arrow">→</div>
+<div class="editorial-output"><strong>Карточки товаров на сайте</strong></div>
+</div>
+<figcaption>Подходит, когда учёт ведётся в 1С, а фото и описания есть у поставщика.</figcaption>
+</figure>
+<figure class="editorial-figure">
+<h3>Несколько источников → один каталог</h3>
+<div class="editorial-flow">
+<ul class="editorial-inputs editorial-inputs-compact" role="list">
+<li><strong>1С</strong><span>Цены и остатки</span></li>
+<li><strong>Поставщик А</strong><span>Фотографии</span></li>
+<li><strong>Поставщик Б</strong><span>Описания</span></li>
+<li><strong>Поставщик В</strong><span>Характеристики</span></li>
+</ul>
+<div aria-hidden="true" class="editorial-flow-arrow">→</div>
+<div class="editorial-output"><strong>Единый каталог сайта</strong></div>
+</div>
+<figcaption>Подходит, когда данные о товаре разрознены и их нужно сопоставить перед публикацией.</figcaption>
+</figure>
+<figure class="editorial-figure">
+<h3>Номенклатура из 1С → своя структура на сайте</h3>
+<div class="editorial-flow">
+<ul class="editorial-inputs" role="list">
+<li><strong>1С</strong><span>Папка с товарами для сайта</span></li>
+<li><strong>Правила распределения</strong><span>Соответствия между группами и разделами</span></li>
+</ul>
+<div aria-hidden="true" class="editorial-flow-arrow">→</div>
+<div class="editorial-output"><strong>Разделы каталога сайта</strong></div>
+</div>
+<figcaption>Подходит, когда структура 1С неудобна покупателям. Разделы сайта можно настроить без перестройки учётной базы.</figcaption>
+</figure>
+</div><p>Эти сценарии можно сочетать. Например, брать цены и наличие из 1С, дополнять карточки материалами нескольких поставщиков и распределять товары по собственным разделам сайта. При необходимости настраиваем автоматический сбор данных с сайтов поставщиков.</p></div></section>
 <section class="vc-section" id="sopostavlenie"><h2 class="site-h2">Как не перепутать товары</h2><div class="vc-text"><p>Когда источников несколько, важно определить, какие записи относятся к одному товару. Совпадения артикула может быть недостаточно: у двух поставщиков под одним номером могут оказаться разные позиции.</p>
 <p>В таком случае используем идентификатор товара в 1С и связку «поставщик + товар». Это помогает передать цену, остаток и фотографии в нужную карточку. Правила сопоставления согласуем до запуска обмена.</p></div></section>
 <section class="vc-section" id="struktura"><h2 class="site-h2">Должен ли сайт повторять структуру 1С</h2><div class="vc-text"><p>Группы в учётной системе не всегда удобны покупателям. В 1С номенклатура может быть организована под внутренние процессы, а посетителю сайта нужны понятные разделы каталога.</p>
