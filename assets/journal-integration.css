@@ -119,3 +119,6 @@
 .integration-channel p{font-size:15px;line-height:1.6;margin:0;color:#e0e8f2}
 .integration-channel .btn{flex:none}
 @media(max-width:800px){.integration-channel__inner{align-items:flex-start;flex-direction:column;gap:20px;padding:24px}}
+
+/* Card headings keep the standard card typography with a semantic H3. */
+.journal-integration .post-card h3{font-size:17px;line-height:1.25;font-weight:700;color:var(--navy);margin:0}
