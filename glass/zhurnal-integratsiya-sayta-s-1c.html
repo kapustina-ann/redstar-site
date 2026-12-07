@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow" data-preview-only="true">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Интеграция сайта с 1С: как собрать данные в одном каталоге — Редстар</title>
+<meta name="description" content="Цены и остатки хранятся в 1С, а фотографии и описания приходят от поставщиков. Рассказываем, как связать эти данные с сайтом и что продумать перед настройкой обмена.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23E4E4E4'/%3E%3Crect x='15' y='13' width='5.5' height='27' fill='%231A1A1A'/%3E%3Cpath d='M18 13h8.5a7.5 7.5 0 0 1 0 15H18v-5h8a2.5 2.5 0 0 0 0-5h-8z' fill='%231A1A1A'/%3E%3Ccircle cx='15' cy='14' r='6' fill='%23D92C04'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=footer-messengers-20261201">
+<link rel="stylesheet" href="../assets/glass.css?v=scale150">
+<link rel="stylesheet" href="../assets/site-scale.css?v=scale150"><link rel="stylesheet" href="../assets/headings.css?v=unified3">
+<link rel="stylesheet" href="../assets/site-spacing.css?v=2">
+<link rel="stylesheet" href="../assets/mobile.css?v=1">
+<link rel="stylesheet" href="../assets/qa-fixes.css?v=all-phones-20261102">
+<link rel="stylesheet" href="../assets/email-copy.css?v=2">
+<link rel="canonical" href="https://redstar.agency/zhurnal-integratsiya-sayta-s-1c">
+<!-- Яндекс.Метрика -->
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=35628860','ym');ym(35628860,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/35628860" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<link rel="stylesheet" href="../assets/nested-menu.css?v=2">
+<link rel="stylesheet" href="../assets/case-volkov.css?v=20261119">
+<link rel="stylesheet" href="../assets/case-hero.css?v=20261119">
+<link rel="stylesheet" href="../assets/journal-article.css?v=20261119">
+<link rel="stylesheet" href="../assets/footer-messengers.css?v=1">
+<link rel="stylesheet" href="../assets/journal-integration.css?v=20261207">
+</head>
+<body class="journal-article journal-case-style">
+
+<header class="topbar">
+  <div class="wrap">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="brand" href="index.html"><span class="brand__dot"></span>Редстар</a>
+      <div class="nav__menu">
+        <div class="has-drop">
+          <a class="nav__link" href="uslugi.html">Услуги</a>
+          <div class="drop">
+            <a href="uslugi-razrabotka-bitrix.html"><b>Разработка на 1С-Битрикс</b><span>Корпоративные сайты, каталоги и интернет-магазины</span></a>
+<a href="uslugi-razrabotka-tilda.html"><b>Разработка на Тильде</b><span>Лендинги, промостраницы и сайты мероприятий</span></a>
+            <div class="support-subnav support-subnav--desktop">
+          <div class="support-subnav__row"><a href="uslugi-podderzhka.html"><b>Техническая поддержка</b></a><button class="support-subnav__toggle" type="button" aria-label="Услуги технической поддержки" aria-expanded="false" aria-controls="support-subnav-desktop"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></button></div><span class="support-subnav__description">Ведём и развиваем сайты на 1С-Битрикс и Тильде</span>
+          <div class="support-subnav__panel" id="support-subnav-desktop" hidden><a href="uslugi-proverka-rkn.html">Проверка на соответствие требованиям Роскомнадзора</a><a href="uslugi-obnovlenie-bitrix.html">Обновление 1С-Битрикс</a></div>
+        </div>
+            <a href="uslugi-seo.html"><b>SEO-продвижение</b><span>Больше обращений из Яндекса и Google</span></a>
+<a href="uslugi-geo.html"><b>GEO-продвижение</b><span>Присутствие бренда в ответах нейросетей</span></a>
+            <a href="uslugi-kontekst.html"><b>Контекстная реклама</b><span>Яндекс Директ</span></a>
+          </div>
+        </div>
+        <a class="nav__link" href="keysy.html">Кейсы</a>
+        <a class="nav__link" href="o-kompanii.html">О компании</a>
+        <a class="nav__link is-active" href="zhurnal.html">Журнал</a>
+        <a class="nav__link" href="kontakty.html">Контакты</a>
+      </div>
+      <span class="nav__spacer"></span>
+      <a class="nav__phone" href="tel:+74852319404">8 (4852) 31-94-04</a>
+      <div class="nav__icons">
+        <a class="icon-btn" href="tel:+74852319404" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        <a class="icon-btn" href="https://t.me/ovrodin" aria-label="Телеграм"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 12.9l-4.5-1.4c-1-.3-1-1 .2-1.4l17.7-6.8c.8-.3 1.5.2 1.6 1z"/></svg></a>
+      </div>
+      <button class="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+    </nav>
+    <div class="mobile-menu">
+      <a href="uslugi.html">Услуги</a>
+      <a class="sub" href="uslugi-razrabotka-bitrix.html">Разработка на 1С-Битрикс</a>
+<a class="sub" href="uslugi-razrabotka-tilda.html">Разработка на Тильде</a>
+      <div class="support-subnav support-subnav--mobile">
+          <div class="support-subnav__row"><a class="sub" href="uslugi-podderzhka.html">Техническая поддержка</a><button class="support-subnav__toggle" type="button" aria-label="Услуги технической поддержки" aria-expanded="false" aria-controls="support-subnav-mobile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></button></div>
+          <div class="support-subnav__panel" id="support-subnav-mobile" hidden><a href="uslugi-proverka-rkn.html">Проверка на соответствие требованиям Роскомнадзора</a><a href="uslugi-obnovlenie-bitrix.html">Обновление 1С-Битрикс</a></div>
+        </div>
+      <a class="sub" href="uslugi-seo.html">SEO-продвижение</a>
+<a class="sub" href="uslugi-geo.html">GEO-продвижение</a>
+      <a class="sub" href="uslugi-kontekst.html">Контекстная реклама</a>
+      <a href="keysy.html">Кейсы</a>
+      <a href="o-kompanii.html">О компании</a>
+      <a href="zhurnal.html">Журнал</a>
+      <a href="kontakty.html">Контакты</a>
+      <a href="tel:+74852319404">8 (4852) 31-94-04</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap"><header class="case-hero">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>/</span><a href="zhurnal.html">Журнал</a><span>/</span>Разработка</nav>
+<span class="eyebrow">Каталог и обмен данными</span>
+<h1>Интеграция сайта с 1С: как собрать данные в одном каталоге</h1><p class="case-hero__lead">Цены и остатки хранятся в 1С, а фотографии и описания приходят от поставщиков. Рассказываем, как связать эти данные с сайтом и что продумать перед настройкой обмена.</p>
+<div class="case-author"><div class="case-author__person"><img class="case-author__avatar" src="../assets/cases/volkov/vinogradova.webp" alt="Ксения Виноградова" width="54" height="54"><p><b>Ксения Виноградова</b><span>Руководитель проектов по разработке сайтов, агентство Редстар</span></p></div></div>
+<dl class="case-meta case-meta--article"><div><dt>Рубрика</dt><dd>Разработка</dd></div><div><dt>Опубликовано</dt><dd><time datetime="2026-12-07">7 декабря 2026</time></dd></div></dl>
+</header></div>
+
+<section class="wrap">
+<div class="journal-layout">
+<article class="vc-article"><section class="vc-section"><div class="vc-text">
+<p>Пока товаров немного, каталог можно обновлять вручную. С ростом ассортимента всё сложнее следить за ценами, наличием и наполнением карточек. Особенно если учёт ведётся в 1С, а фотографии, характеристики и описания нужно собирать у нескольких поставщиков.</p>
+<p>Интеграция помогает связать эти источники с сайтом и настроить обновление данных. Но сначала нужно договориться, что именно передавать, как сопоставлять товары и каким должен быть результат для покупателя. Разберём варианты на примере сайтов на 1С-Битрикс.</p>
+</div></section>
+<section class="vc-section" id="istochniki"><h2 class="site-h2">Откуда брать данные для каталога</h2><div class="vc-text"><p>Самый простой вариант: вся информация уже есть в 1С. Тогда сайт получает товары, цены и остатки из одного источника. Если фотографии или описания хранятся отдельно, их тоже можно включить в обмен.</p><div class="integration-scenarios"><figure class="integration-scenario"><h3><span class="integration-scenario__number">01</span>Один источник</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Номенклатура, цены и остатки</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Каталог сайта</div><figcaption>Подходит, когда все данные для публикации уже есть в 1С.</figcaption></figure><figure class="integration-scenario"><h3><span class="integration-scenario__number">02</span>1С и поставщик</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Наименования, цены и остатки</span></li><li><strong>Поставщик</strong><span>Фотографии и описания</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Карточки товаров</div><figcaption>Учётные данные дополняются материалами поставщика.</figcaption></figure><figure class="integration-scenario"><h3><span class="integration-scenario__number">03</span>Несколько поставщиков</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Цены и остатки</span></li><li><strong>Поставщик А</strong><span>Фотографии</span></li><li><strong>Поставщик Б</strong><span>Описания</span></li><li><strong>Поставщик В</strong><span>Характеристики</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Единый каталог сайта</div><figcaption>Записи из разных источников сопоставляются с нужными товарами.</figcaption></figure><figure class="integration-scenario"><h3><span class="integration-scenario__number">04</span>Своя структура каталога</h3><ul class="integration-scenario__inputs"><li><strong>1С</strong><span>Товары для публикации на сайте</span></li><li><strong>Правила распределения</strong><span>Соответствия между группами и разделами</span></li></ul><span class="integration-scenario__arrow" aria-hidden="true">↓</span><div class="integration-scenario__result">Разделы каталога сайта</div><figcaption>Структуру сайта можно настроить без перестройки учётной базы.</figcaption></figure></div><p>Эти сценарии можно сочетать. Например, брать цены и наличие из 1С, дополнять карточки материалами нескольких поставщиков и распределять товары по собственным разделам сайта. При необходимости настраиваем автоматический сбор данных с сайтов поставщиков.</p></div></section>
+<section class="vc-section" id="sopostavlenie"><h2 class="site-h2">Как не перепутать товары</h2><div class="vc-text"><p>Когда источников несколько, важно определить, какие записи относятся к одному товару. Совпадения артикула может быть недостаточно: у двух поставщиков под одним номером могут оказаться разные позиции.</p>
+<p>В таком случае используем идентификатор товара в 1С и связку «поставщик + товар». Это помогает передать цену, остаток и фотографии в нужную карточку. Правила сопоставления согласуем до запуска обмена.</p></div></section>
+<section class="vc-section" id="struktura"><h2 class="site-h2">Должен ли сайт повторять структуру 1С</h2><div class="vc-text"><p>Группы в учётной системе не всегда удобны покупателям. В 1С номенклатура может быть организована под внутренние процессы, а посетителю сайта нужны понятные разделы каталога.</p>
+<p>Перестраивать всю учётную базу для этого необязательно. Можно выделить товары для публикации и настроить соответствия между группами 1С и разделами сайта. Данные продолжат обновляться, а каталог будет устроен так, как нужно для продаж.</p></div></section>
+<section class="vc-section" id="varianty"><h2 class="site-h2">Размеры и цвета в одной карточке</h2><div class="vc-text"><p>У одного товара могут быть разные размеры, цвета и другие варианты. Покупателю удобнее выбрать их в одной карточке и сразу увидеть цену и наличие нужного варианта.</p>
+<p>В 1С-Битрикс такая организация товаров называется торговыми предложениями. Настраиваем связь вариантов с данными 1С и обновление цен и остатков для каждого из них. Например, размер 44 может быть в наличии, а размер 46 уже закончился.</p></div></section>
+<section class="vc-section" id="zakazy"><h2 class="site-h2">Можно ли передавать заказы обратно в 1С</h2><div class="vc-text"><p>Обмен может работать в обе стороны. Сайт получает данные для каталога, а оформленные заказы передаёт в 1С. Статусы заказов можно возвращать на сайт.</p>
+<p>Какие данные участвуют в обмене и как часто они обновляются, согласуем под процессы компании. Это отдельная часть задачи, которую стоит обсудить вместе с каталогом.</p></div></section>
+<section class="vc-section" id="pravila"><h2 class="site-h2">О чём договориться до настройки</h2><div class="vc-text"><p>Техническая подготовка для первого разговора не нужна. Достаточно рассказать, как устроена работа сейчас и что хочется изменить. Вместе составим регламент обмена:</p>
+<ul><li>какие товары публикуем на сайте;</li><li>откуда получаем названия, цены, остатки, фотографии и описания;</li><li>как сопоставляем товары из разных источников;</li><li>как часто обновляем данные;</li><li>что показываем, если у товара нет цены или остатка;</li><li>нужно ли передавать заказы и статусы.</li></ul>
+<p>Вы принимаете бизнес-решения, а мы помогаем разобраться в технической части. Например, отсутствие товара на складе не всегда означает, что его нужно убрать с сайта. Правило зависит от того, как компания работает с такими заказами.</p></div></section>
+<section class="vc-section" id="proverka"><h2 class="site-h2">Кто участвует в работе и как проверяем результат</h2><div class="vc-text"><p><strong>Редстар берёт на себя сторону сайта на 1С-Битрикс.</strong> Настройки внутри 1С выполняют ваши специалисты. Мы напрямую согласовываем с ними технические детали, чтобы вам не приходилось передавать вопросы между командами.</p>
+<p>После настройки тестируем загрузку товаров, цены и остатки. При необходимости собираем сверочный реестр, находим расхождения и подключаем нужного специалиста для исправления.</p>
+<p>Срок зависит от состава обмена, качества исходных данных, количества источников и объёма доработок с обеих сторон. Оценить его можно после знакомства с задачей и данными.</p></div></section>
+<section class="vc-section" id="primer"><h2 class="site-h2">Как это работает на практике</h2><div class="vc-text"><p>В интернет-магазине «Полный привод» мы объединили данные из 1С с описаниями и фотографиями от поставщиков. На прежнем сайте было около 2 000 товарных позиций, а в новом каталоге с настроенным обменом стало около 10 000.</p>
+<a class="integration-case-link" href="keys-offroad.html"><img src="../assets/cases/offroad/home-small.webp" width="800" height="525" loading="lazy" alt="Главная страница интернет-магазина Полный привод"><span><strong>Интернет-магазин «Полный привод»</strong><span>Как устроены каталог и двусторонний обмен с 1С</span><b>Читать кейс →</b></span></a></div></section>
+<section class="vc-section" id="start"><h2 class="site-h2">С чего начать</h2><div class="vc-text"><p>Можно прийти с номенклатурой в 1С и описанием задачи. Расскажите, есть ли у вас сайт и действующий обмен, какие данные нужно передавать и что сейчас не получается. Поможем сформулировать требования и определить следующие шаги.</p>
+<p>Настраиваем интеграцию с нуля, исправляем ошибки в существующем обмене и расширяем его возможности. Если сайт уже у нас на <a href="uslugi-podderzhka.html">технической поддержке</a>, задачу по обмену с 1С можно включить в план работ. После запуска можем сопровождать интеграцию и добавлять новые данные по мере необходимости.</p>
+<p data-lead-block="Статья об интеграции с 1С — после текста" style="margin-top:24px"><a class="btn btn--primary" href="kontakty.html#zayavka">Обсудить интеграцию <span aria-hidden="true">→</span></a></p></div></section>
+</article>
+    <aside class="journal-sidebar">
+      <div class="card card--dark">
+        <h3>Наш Telegram-канал</h3>
+        <p>«Родин &amp; Капустина» — канал совладельцев Редстар. Пишем про сайты, продвижение, рекламу и то, что меняется в законах.</p>
+        <a class="btn btn--white" href="https://t.me/rodin_kapustina" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:auto">Перейти в канал<span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Рубрика</span>
+        <a class="btn btn--ghost" href="zhurnal.html?rubrika=razrabotka" style="align-self:flex-start">Все материалы: Разработка</a>
+      </div>
+    </aside>
+</div>
+</section>
+
+<section class="section wrap">
+  <div class="stack">
+    <div class="head-row">
+      <h2 class="site-h2">Ещё в журнале</h2>
+      <a class="btn btn--ghost" href="zhurnal.html">Все материалы</a>
+    </div>
+    <div class="grid feed">
+<a class="post-card" data-tags="keysy razrabotka" href="keys-offroad.html"><div class="post-card__media"><img alt="Интернет-магазин «Полный привод»" height="525" loading="lazy" src="../assets/cases/offroad/home-small.webp" width="800"/></div><div class="post-card__body"><span class="tag">Кейс · 1С-Битрикс · Интернет-магазин</span><h4>«Полный привод»: от 2 000 до 10 000+ товаров</h4><p class="post-card__lead">Брендинг, автоматизация каталога, двусторонний обмен с 1С и выгрузка товаров в Авито.</p><p class="post-meta">23 октября 2026</p></div></a>
+<a class="post-card" data-tags="keysy razrabotka podderzhka" href="keys-nordberg.html"><div class="post-card__media"><img alt="Интернет-магазин Нордберг-Маркет" height="450" src="../assets/cases/nordberg/cover.webp" width="800"/></div><div class="post-card__body"><span class="tag">Кейс · 1С-Битрикс · Интернет-магазин</span><h4>Как мы запустили интернет-магазин «Нордберг-Маркет»</h4><p class="post-card__lead">Восстановили импорт оборудования, доработали карточки товаров и подключили доставку и оплату картой.</p><p class="post-meta">2 ноября 2026</p></div></a>
+<a class="post-card" data-tags="keysy razrabotka" href="keys-dom-v-razreze.html"><div class="post-card__media"><img alt="Интерактивная картина на сайте Дом в разрезе" height="1260" loading="lazy" src="../assets/cases/dom-v-razreze/cover.webp" width="1500"/></div><div class="post-card__body"><span class="tag">Кейс · Разработка · Культура</span><h4>«Дом в разрезе»: картина, в которую можно войти</h4><p class="post-card__lead">Музейный проект: девять анимированных фрагментов, музыка и путешествие по картине на телефоне.</p><p class="post-meta">4 декабря 2026</p></div></a>
+    </div>
+  </div>
+</section>
+
+
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <div class="footer__brand"><span class="brand__dot"></span>Редстар</div>
+        <p style="color:rgba(255,255,255,.62);font-size:14.5px;max-width:30ch">Агентство интернет-маркетинга. Ярославль, работаем с проектами по всей России.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="uslugi-razrabotka.html">Разработка сайтов</a></li>
+          <li><a href="uslugi-razrabotka-bitrix.html">Разработка на 1С-Битрикс</a></li>
+          <li><a href="uslugi-razrabotka-tilda.html">Разработка на Тильде</a></li>
+          <li><a href="uslugi-podderzhka.html">Техническая поддержка</a></li>
+          <li><a href="uslugi-seo.html">SEO-продвижение</a></li>
+<li><a href="uslugi-geo.html">GEO-продвижение</a></li>
+          <li><a href="uslugi-kontekst.html">Контекстная реклама</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="o-kompanii.html">О компании</a></li>
+          <li><a href="keysy.html">Кейсы</a></li>
+          <li><a href="zhurnal.html">Журнал</a></li>
+          <li><a href="kontakty.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+74852319404">8 (4852) 31-94-04</a></li>
+          <li><a href="mailto:rodin@redstaragency.ru">rodin@redstaragency.ru</a></li>
+          <li>г. Ярославль, Октябрьский переулок, д. 3,<br>офис&nbsp;207</li>
+        </ul>
+        <div class="footer__messengers" aria-label="Связаться с Олегом Родиным"><a href="https://t.me/ovrodin" target="_blank" rel="noopener" aria-label="Написать Олегу в Telegram" title="Олег Родин — Telegram"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 12.9l-4.5-1.4c-1-.3-1-1 .2-1.4l17.7-6.8c.8-.3 1.5.2 1.6 1z"/></svg></a><a href="https://max.ru/u/f9LHodD0cOJjZVW2UE3dwjdcypDpQ4UHMlSDY91yRsTLcdDwHy8a1t_RIKc" target="_blank" rel="noopener" aria-label="Написать Олегу в MAX" title="Олег Родин — MAX"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.3-4.7a9 9 0 1 1 16.7-4.8Z"/><path d="M8 14V9l4 4 4-4v5"/></svg></a></div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© Редстар 2026. Все права защищены</span>
+      <span><a href="obrabotka.html" target="_blank" rel="noopener" style="text-decoration:none">Согласие на обработку персональных данных</a> · <a href="privacy.html">Политика конфиденциальности</a> · <a href="kontakty.html">Реквизиты</a></span>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">Редстар</div>
+</footer>
+
+<script src="../assets/app.js?v=nested-menu-20261106"></script>
+<script src="../assets/leads-config.js?v=sheets-live-20261029"></script><script src="../assets/leads.js?v=clean-urls-20261102"></script>
+<script src="../assets/email-copy.js?v=1"></script>
+</body>
+</html>
