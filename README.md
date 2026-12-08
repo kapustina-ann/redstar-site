@@ -137,6 +137,7 @@ assets/logos/           логотипы клиентов: NN.png — серый
 
 ## Индексация
 
-Открыта с запуска на redstar.agency. У каждой страницы канонический адрес на
-redstar.agency, поэтому копия на GitHub Pages с ним не конкурирует. Варианты в `glass/` по-прежнему
+Основной домен — redstaragency.ru. Все canonical, URL микроразметки, sitemap и llms.txt
+должны использовать https://redstaragency.ru/. GitHub Pages закрыт от индексации тегом
+noindex с data-preview-only; перед боевой публикацией этот тег удаляется. Варианты в `glass/` по-прежнему
 закрыты noindex и на сервер не выкладываются. Выкладка — в AGENTS.md, раздел «Выкладка на сервер».

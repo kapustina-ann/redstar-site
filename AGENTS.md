@@ -18,7 +18,7 @@
 Сайт живёт на облачном сервере 83.217.192.146 (Таймвеб). Сервер общий: на нём olegrodin.com,
 архив BOOST, Telegram-бот и демо-поддомены. Вход — `ssh kapustina@83.217.192.146`, права через `sudo`.
 
-- **Домены.** Основной — redstar.agency. Прежний redstaragency.ru целиком уводится 301 на redstar.agency
+- **Домены.** Единственный основной домен — redstaragency.ru. Прежний redstar.agency целиком уводится 301 на redstaragency.ru
   (второй `server` в том же конфиге). Поддомены обоих доменов живут на других серверах — их DNS-записи
   не трогать. Почта `@redstaragency.ru` — на Яндексе: MX и TXT домена не трогать.
 - **Выложить:** закоммитить и запустить из корня репозитория `bash deploy/deploy.sh` (на Windows — в Git Bash).
@@ -39,7 +39,7 @@
   `location = /robots.txt { default_type text/plain; add_header X-Robots-Tag "noindex, nofollow, noarchive, noimageindex" always; return 200 "User-agent: *\nDisallow:\n"; }`.
   Сначала конфиг с noindex, потом `certbot`: имя поддомена попадает в открытые логи сертификатов, и поисковики
   находят его за часы. `add_header` внутри `location` отменяет заголовки уровня `server` — дублировать.
-  Сам redstar.agency открыт для поиска, noindex на нём не ставить.
+  Сам redstaragency.ru открыт для поиска, noindex на нём не ставить.
 
 ## Порядок согласования изменений
 
