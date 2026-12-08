@@ -25,7 +25,7 @@
   Уезжает только закоммиченное. В конце скрипт печатает ответы сервера: страницы — `200 text/html`,
   старые адреса Тильды — `301`. Код 200 без правильного типа — не успех.
 - **Откат:** `sudo rm -rf /var/www/redstar-agency && sudo mv /var/www/redstar-agency.old /var/www/redstar-agency`.
-- **Новая страница** — добавить её в `sitemap.xml`. Переадресацию делать не meta refresh, а `return 301`
+- **Новая страница** — при каждой согласованной публикации обязательно обновлять оба файла: `sitemap.xml` и `llms.txt`. После коммита HTML запускать `python deploy/discovery_files.py`, затем `python deploy/discovery_files.py --check`; включать оба файла в тот же релиз (в том числе частичный). В sitemap использовать только основной домен `https://redstaragency.ru`, исключать закрытые черновики. Переадресацию делать не meta refresh, а `return 301`
   в конфиге nginx.
 - **Конфиг nginx.** Главная копия — на сервере, `/etc/nginx/sites-available/redstar.agency` (в ней строки
   certbot); `deploy/nginx/redstar.agency.conf` — её копия. Правка: бэкап в `/root/nginx-backups/`
