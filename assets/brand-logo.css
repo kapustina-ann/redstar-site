@@ -1,8 +1,8 @@
 /* Approved Redstar wordmark, 9 December 2026. Preserve the supplied aspect ratio. */
-.brand__logo{display:block;width:126px;height:auto;max-width:100%;flex:none}
+.brand__logo{display:block;width:106px;height:auto;max-width:100%;flex:none}
 .footer__brand{position:relative;display:block;width:244px;max-width:100%}
 .footer__brand .brand__logo{width:100%;filter:brightness(0) invert(1)}
 .footer__brand .brand__logo-dot{position:absolute;inset:0;display:block;width:100%;height:auto;clip-path:inset(0 0 75% 94%);pointer-events:none}
-@media(max-width:600px){.brand .brand__logo{width:126px}}
+@media(max-width:600px){.brand .brand__logo{width:106px}}
 
 @media(max-width:1180px){.topbar .nav .nav__menu,.topbar .nav .nav__phone{display:none}.topbar .nav .burger{display:grid}}
