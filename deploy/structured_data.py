@@ -130,7 +130,7 @@ def company():
         '@type': ['Organization', 'LocalBusiness'], '@id': ORG,
         'name': 'Редстар', 'alternateName': 'Redstar', 'url': BASE,
         'legalName': 'ООО «ЦРВЕНА ЗВЕЗДА»', 'taxID': '7604382475',
-        'logo': BASE + 'assets/redstar-mark.svg',
+        'logo': BASE + 'assets/redstar-logo.png',
         'description': 'Агентство интернет-маркетинга: разработка сайтов, техническая поддержка, SEO, GEO и контекстная реклама.',
         'telephone': '+74852319404', 'email': 'rodin@redstaragency.ru',
         'address': {'@type': 'PostalAddress', 'addressCountry': 'RU', 'addressRegion': 'Ярославская область',
