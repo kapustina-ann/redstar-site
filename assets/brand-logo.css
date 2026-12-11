@@ -3,6 +3,9 @@
 .footer__brand{position:relative;display:block;width:244px;max-width:100%}
 .footer__brand .brand__logo{width:100%;filter:brightness(0) invert(1)}
 .footer__brand .brand__logo-dot{position:absolute;inset:0;display:block;width:100%;height:auto;clip-path:inset(0 0 75% 94%);pointer-events:none}
-@media(max-width:600px){.brand .brand__logo{width:140px}}
+/* Let the larger wordmark use the existing vertical padding without growing the header. */
+.topbar .brand{position:relative;width:210px;height:40px;max-width:calc(100% - 144px)}
+.topbar .brand .brand__logo{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:auto}
+@media(max-width:767px){.topbar .brand{width:210px}}
 
-@media(max-width:1180px){.topbar .nav .nav__menu,.topbar .nav .nav__phone{display:none}.topbar .nav .burger{display:grid}}
+@media(max-width:1380px){.topbar .nav .nav__menu,.topbar .nav .nav__phone{display:none}.topbar .nav .burger{display:grid}}
