@@ -2,7 +2,7 @@
 .brand__logo{display:block;width:140px;height:auto;max-width:100%;flex:none}
 .footer__brand{position:relative;display:block;width:244px;max-width:100%}
 .footer__brand .brand__logo{width:100%;filter:brightness(0) invert(1)}
-.footer__brand .brand__logo-dot{position:absolute;inset:0;display:block;width:100%;height:auto;clip-path:inset(0 0 75% 94%);pointer-events:none}
+.footer__brand .brand__logo-dot{position:absolute;inset:0;display:block;width:100%;height:auto;clip-path:ellipse(2.5% 9% at 97.6% 11.8%);pointer-events:none}
 /* Let the larger wordmark use the existing vertical padding without growing the header. */
 .topbar .brand{position:relative;width:182px;height:40px;max-width:calc(100% - 144px)}
 .topbar .brand .brand__logo{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:auto}
