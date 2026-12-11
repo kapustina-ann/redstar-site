@@ -13,3 +13,12 @@
 .bitrix-price-block .btn{align-self:flex-start;margin-top:12px;white-space:normal}
 @media(max-width:1100px){.bitrix-price-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.bitrix-price-row{grid-template-columns:1fr;gap:12px}.bitrix-price-block .btn{width:100%}}
+
+.bitrix-compare__table{border:1px solid #dfe5ed;border-radius:20px;overflow:hidden;background:#fff}
+.bitrix-compare table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.6}
+.bitrix-compare th,.bitrix-compare td{padding:20px;text-align:left;vertical-align:top;border-bottom:1px solid #dfe5ed;overflow-wrap:anywhere}
+.bitrix-compare th{color:#083575;font-weight:700}.bitrix-compare thead{background:#edf4fc}.bitrix-compare th:first-child{width:22%}
+.bitrix-compare tr:last-child>*{border-bottom:0}.bitrix-compare__caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bitrix-compare__label{display:none}.bitrix-case-facts{margin:0;display:grid;gap:14px;font-size:15px;line-height:1.6}
+.bitrix-case-facts dt{color:#083575;font-weight:700;margin-bottom:4px}.bitrix-case-facts dd{margin:0}
+@media(max-width:767px){.bitrix-compare table,.bitrix-compare tbody,.bitrix-compare tr,.bitrix-compare th,.bitrix-compare td{display:block;width:100%}.bitrix-compare thead{display:none}.bitrix-compare th:first-child{width:100%;background:#edf4fc}.bitrix-compare td{border-bottom:0;padding:14px 20px}.bitrix-compare tr+tr{border-top:1px solid #dfe5ed}.bitrix-compare__label{display:block;font-weight:700;color:#083575;margin-bottom:5px}}
