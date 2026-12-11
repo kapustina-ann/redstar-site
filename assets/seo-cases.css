@@ -14,3 +14,5 @@
 /* Keep the original screenshot within its native resolution at the site's 150% scale. */
 .seo-cases .seo-cases__media--doctors{display:flex;justify-content:center;align-items:flex-start;background:#edf3fa;padding:14px 18px 0;overflow:hidden}
 .seo-cases .seo-cases__media--doctors img{display:block;flex:none;width:min(100%,470px);max-width:100%;height:auto;object-fit:contain;object-position:top;border:1px solid #dce4ee;border-radius:10px 10px 0 0;box-shadow:0 6px 20px #08357512}
+
+@media(min-width:1051px){.seo-cases__grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}}
