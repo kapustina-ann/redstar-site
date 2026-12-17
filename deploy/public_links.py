@@ -3,6 +3,20 @@ import re
 import sys
 from pathlib import Path
 
+PRODUCTION_ANALYTICS = """<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=35628860','ym');ym(35628860,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/35628860" style="position:absolute;left:-9999px" alt=""></div></noscript>"""
+
+SUPPORT_ANALYTICS = r"""<!-- Yandex.Metrika counter --> <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+    ym(99127212, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script> <noscript><div><img src="https://mc.yandex.ru/watch/99127212" style="position:absolute; left:-9999px;" alt="" /></div></noscript> <!-- /Yandex.Metrika counter -->"""
+
 def prepare(folder):
     # These services remain preview-only until their content is approved.
     for name in ('uslugi-proverka-rkn.html', 'uslugi-obnovlenie-bitrix.html'):
@@ -22,6 +36,8 @@ def prepare(folder):
         if re.fullmatch(r'google[0-9a-f]+\.html', path.name):
             continue
         source = path.read_text(encoding='utf-8')
+        source = source.replace('<!-- production-analytics -->', PRODUCTION_ANALYTICS)
+        source = source.replace('<!-- production-support-analytics -->', SUPPORT_ANALYTICS)
         # Remove only the preview-specific directive; preserve intentional noindex.
         source = re.sub(r'<meta\b[^>]*data-preview-only="true"[^>]*>\s*', '', source, flags=re.I)
         if path.stem not in pages:
