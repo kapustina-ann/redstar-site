@@ -36,6 +36,8 @@ def prepare(folder):
         if re.fullmatch(r'google[0-9a-f]+\.html', path.name):
             continue
         source = path.read_text(encoding='utf-8')
+        if path.name == '404.html':
+            source = source.replace('<base href="/redstar-site/">', '<base href="/">')
         source = source.replace('<!-- production-analytics -->', PRODUCTION_ANALYTICS)
         source = source.replace('<!-- production-support-analytics -->', SUPPORT_ANALYTICS)
         # Remove only the preview-specific directive; preserve intentional noindex.

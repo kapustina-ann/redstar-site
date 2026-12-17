@@ -1,0 +1,14 @@
+{
+  "name": "redstar-site",
+  "private": true,
+  "scripts": {
+    "build": "node build/site.cjs",
+    "check": "node build/site.cjs --check",
+    "test:assets": "node tests/assets.test.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "parse5": "7.3.0",
+    "terser": "5.39.0"
+  }
+}

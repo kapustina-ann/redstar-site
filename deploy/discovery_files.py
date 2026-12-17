@@ -11,7 +11,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://redstaragency.ru/'
@@ -26,6 +26,14 @@ def fingerprint(source):
     main = soup.select_one('main') or soup.body
     for node in main.select('script, style, nav, header.topbar, footer, .footer'):
         node.decompose()
+    # Bundled links and the deployment-only analytics pixel are not page content.
+    for link in main.select('link[rel=stylesheet], link[rel=preload]'):
+        link.decompose()
+    for pixel in main.select('noscript img[src^="https://mc.yandex.ru/watch/"]'):
+        pixel.find_parent('noscript').decompose()
+    for comment in main.find_all(string=lambda s: isinstance(s, Comment)):
+        if comment.strip() in {'production-support-analytics', 'production-analytics', 'Yandex.Metrika counter', '/Yandex.Metrika counter'}:
+            comment.extract()
     return json.dumps([re.sub(r'\s+', ' ', str(main)), metadata, schemas], ensure_ascii=False, sort_keys=True)
 
 def last_modified(filename):

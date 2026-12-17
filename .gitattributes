@@ -1,0 +1,4 @@
+assets/dist/* text eol=lf
+assets/support-source/*.css text eol=lf
+assets/support-source/*.js text eol=lf
+deploy/*.sh text eol=lf

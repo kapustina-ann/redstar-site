@@ -19,6 +19,7 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
+npm run check
 rev=$(git rev-parse --short HEAD)
 archive="redstar-agency-$rev.tar.gz"
 tmp=$(mktemp -d)
@@ -58,7 +59,7 @@ ip="${HOST#*@}"
 scheme=https
 curl -sS -o /dev/null --resolve "$DOMAIN:443:$ip" "https://$DOMAIN/" 2>/dev/null || scheme=http
 echo "Проверка ($scheme, сервер $ip):"
-for path in / /uslugi-podderzhka /assets/style.css /sitemap.xml /support; do
+for path in / /uslugi-podderzhka /assets/dist/base.min.css /sitemap.xml /support; do
   printf '  %-24s ' "$path"
   curl -sS -o /dev/null -w '%{http_code} %{content_type} %{redirect_url}\n' \
     --resolve "$DOMAIN:80:$ip" --resolve "$DOMAIN:443:$ip" "$scheme://$DOMAIN$path" || echo "нет ответа"
