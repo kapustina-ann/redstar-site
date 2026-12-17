@@ -7,7 +7,6 @@ const {minify} = require('terser');
 const {parse} = require('parse5');
 const entries = require('./entries.json');
 const pages = require('./pages.json');
-const vendor = require('./vendor.json');
 
 const check = process.argv.includes('--check');
 const dist = 'assets/dist/';
@@ -54,8 +53,12 @@ async function compile(name) {
 
 function inspect(html,file) {
   const base=file.startsWith('_fragments/')?'index.html':file;
+  if (file.endsWith('uslugi-podderzhka.html')) {
+    assert(!/tildacdn\.|t_onReady\(|t-records|data-tilda-|tildastatcookie/i.test(html),file+' legacy platform loader');
+    assert.equal((html.match(/<script\b(?![^>]*type="application\/ld\+json")/gi)||[]).length,1,file+' unexpected script');
+  }
   const actual=[], order=[], seen=new Set(), hints=new Set();
-  function visit(n, fallback=false) {
+  function visit(n) {
     const a=Object.fromEntries((n.attrs||[]).map(x=>[x.name,x.value]));
     const tag=n.tagName;
     if (tag==='base') {
@@ -81,16 +84,10 @@ function inspect(html,file) {
         actual.push(id);
         if (id.endsWith('.css')) {
           assert(tag==='link' && a.rel==='stylesheet',file+' stylesheet '+id);
-          const lazy=id==='8004c4ed69143b0d.css' && !fallback;
-          assert((a.media||'all')===(lazy?'print':'all') && (!lazy||a.onload==="this.media='all';"),file+' media '+id);
+          assert((a.media||'all')==='all',file+' media '+id);
         } else {
           assert(tag==='script' && !a.type,file+' script '+id);
-          if(vendor.includes(id)) {
-            const mode={'19ff6da6807b47ad.js':'nomodule','0f598fdea2aba770.js':'','bbad1345a3a8ea45.js':'defer'}[id] ?? 'async';
-            assert.equal(['async','defer','nomodule'].filter(k=>k in a).join(),mode,file+' vendor '+id);
-          }
         }
-        if (fallback && id==='8004c4ed69143b0d.css' && seen.has(id)) continue;
         if (entries[id] && tag==='script') {
           assert(!('nomodule' in a) && !('async' in a) && ('defer' in a)===['home-headings.min.js','seo-reasons.min.js'].includes(id) && !a.type,file+' script attributes '+id);
         }
@@ -101,15 +98,11 @@ function inspect(html,file) {
         }
       }
     }
-    for(const child of n.childNodes||[]) visit(child,fallback||tag==='noscript');
-    if(n.content) visit(n.content,fallback);
+    for(const child of n.childNodes||[]) visit(child);
+    if(n.content) visit(n.content);
   }
   visit(parse(html,{scriptingEnabled:false}));
-  const delayed='9dde7ba1ebb5c62d.js';
-  assert.deepEqual(actual,(pages[file]||[]).filter(id=>id!==delayed),file+' actual tags');
-  if(pages[file]?.includes(delayed)) {
-    assert(html.includes("'script','"+(file.startsWith('glass/')?'../':'')+manifest[delayed]+"');},2000)"),file+' delayed script');
-  }
+  assert.deepEqual(actual,pages[file]||[],file+' actual tags');
   for(const id of hints) assert((pages[file]||[]).includes(id),file+' unused preload '+id);
   for(const [a,b] of [['leads-config.js','leads.js'],['phone-mask.js','leads.js'],['site-scale.css','mobile.css'],['mobile.css','qa-fixes.css']]) {
     if (seen.has(b) && (seen.has(a)||a==='leads-config.js'))
@@ -125,11 +118,6 @@ async function main(){
     files.set(dist+name,data);
     manifest[name]=dist+name+'?v='+hash(data);
     if(ext==='.css') cssUrls(data,dist+name);
-  }
-  for(const id of vendor){
-    const file='assets/support-source/'+id;
-    if(id.endsWith('.css')) cssUrls(read(file),file);
-    manifest[id]=file+'?v='+hash(fs.readFileSync(file));
   }
   files.set(dist+'manifest.json',JSON.stringify(manifest,null,2)+'\n');
   const used=new Set();
@@ -160,6 +148,6 @@ async function main(){
     fs.mkdirSync(dist,{recursive:true});
     for(const [file,data] of changed) fs.writeFileSync(file,data);
   }
-  console.log(inputs.length+' HTML, '+Object.keys(entries).length+' bundles, '+vendor.length+' vendor, '+changed.length+' changed');
+  console.log(inputs.length+' HTML, '+Object.keys(entries).length+' bundles, '+changed.length+' changed');
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1});

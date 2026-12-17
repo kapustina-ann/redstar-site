@@ -1,0 +1,48 @@
+@font-face{font-family:Gilroy;font-weight:500;font-style:normal;src:url('fonts/Gilroy-Medium.woff') format('woff')}
+@font-face{font-family:Gilroy;font-weight:600;font-style:normal;src:url('fonts/Gilroy-SemiBold.woff') format('woff')}
+@font-face{font-family:Gilroy;font-weight:700;font-style:normal;src:url('fonts/Gilroy-Bold.woff') format('woff')}
+.support-site-shell{--maxw:100%;display:contents}
+.support-site-shell .wrap{max-width:none;width:100%}
+
+/* Keep the same footer geometry as the original page. */
+.support-page .footer__brand{display:flex}
+.footer{isolation:isolate}
+.footer>.wrap{position:relative;z-index:1}
+.footer__legal{z-index:2}
+.footer__word,.footer::before,.footer::after{pointer-events:none}
+
+/* Match the main site's footer font; legacy support fonts include Gilroy. */
+.support-site-shell .footer{font-family:Montserrat,'Helvetica Neue',Arial,sans-serif}
+
+/* Use the same rendered typeface as the main navigation, including dropdowns. */
+.support-site-shell .topbar{--f-display:Montserrat,'Helvetica Neue',Arial,sans-serif;--f-text:Montserrat,'Helvetica Neue',Arial,sans-serif;font-family:var(--f-text)}
+@media(max-width:767px){.support-site-shell .topbar .nav__icons{gap:6px}}
+
+.support-page{background:#f6f7f9}
+.support-anchor{height:0;scroll-margin-top:110px}
+.support-top{position:fixed;right:20px;bottom:24px;z-index:90;display:block;width:50px;height:50px;background:transparent;box-shadow:0 0 10px rgba(0,0,0,.2);padding:0;border:0;border-radius:53px;cursor:pointer}
+.support-top svg{display:block;width:100%;height:100%}
+@media(min-width:1471.5px){.support-top:is(:hover,:focus-visible) rect{fill:#052654;fill-opacity:1}}
+@media(max-width:960px){.support-top{width:40px;height:40px;right:25px;bottom:29px}}
+@scope (.support-site-shell){.hero-creds.support-two-features{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.hero-creds.support-two-features{grid-template-columns:minmax(0,1fr)}}}
+
+@scope (.support-site-shell){
+ .service-highlights{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0;margin:24px 0 30px}
+ .service-highlights li{display:flex;align-items:center;gap:10px;padding:13px 17px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:rgba(255,255,255,.85);font-size:15px;line-height:1.5;font-weight:500}
+ .service-highlights strong{font-weight:700;color:#fff;white-space:nowrap}
+ .service-highlights-dot{flex:0 0 7px;width:7px;height:7px;background:var(--cyan);border-radius:2px}
+ .crumbs{margin-bottom:22px}.crumbs [aria-current="page"]{opacity:1}
+ @media(max-width:900px){.service-highlights{flex-direction:column;align-items:flex-start;margin:20px 0 26px}.service-highlights li{max-width:100%;padding:12px 14px;font-size:14px}}
+}
+
+
+main > .support-info, .support-task-rows {font-weight:400;line-height:normal}
+main > .support-info :is(h2,h3),.support-task-rows :is(h2,h3){text-wrap:wrap}
+main > .support-info h3{font-family:inherit;letter-spacing:normal}
+main > .support-info strong{font-weight:bold}
+@media(max-width:767px){.support-site-shell .hero{padding:38px 22px 44px}}
+.support-top svg :is(rect,path){transition:fill .2s ease-in}
+@media(prefers-reduced-motion:no-preference){
+ .support-top:not([hidden]){animation:support-top-show .5s both}
+ @keyframes support-top-show{from{opacity:0;transform:scale(.1)}}
+}
